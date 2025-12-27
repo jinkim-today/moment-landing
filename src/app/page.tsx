@@ -8,23 +8,23 @@ export default function Home() {
         {/* Animated gradient background */}
         <div className="absolute inset-0 bg-[var(--background)]">
           <div className="absolute inset-0 animate-gradient-move">
-            <div className="absolute w-[800px] h-[800px] rounded-full bg-[radial-gradient(circle,_#c8dad2_0%,_#d4e4dc_30%,_#e5eeea_50%,_transparent_70%)] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-90" />
-            <div className="absolute w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,_#d4e8dc_0%,_#e0f0e8_40%,_transparent_70%)] top-1/3 left-2/3 -translate-x-1/2 -translate-y-1/2 opacity-60" />
+            <div className="absolute w-[400px] h-[400px] md:w-[800px] md:h-[800px] rounded-full bg-[radial-gradient(circle,_#c8dad2_0%,_#d4e4dc_30%,_#e5eeea_50%,_transparent_70%)] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-90" />
+            <div className="absolute w-[300px] h-[300px] md:w-[600px] md:h-[600px] rounded-full bg-[radial-gradient(circle,_#d4e8dc_0%,_#e0f0e8_40%,_transparent_70%)] top-1/3 left-2/3 -translate-x-1/2 -translate-y-1/2 opacity-60" />
           </div>
         </div>        
         
         <div className="relative z-10 flex flex-col items-center">
         {/* Circle Logo */}
-        <div className="w-24 h-24 rounded-full border-[6px] border-[var(--accent)] bg-[var(--white)] mb-8 transition-transform duration-300 hover:scale-105" />
+        <div className="w-16 h-16 md:w-24 md:h-24 rounded-full border-[4px] md:border-[6px] border-[var(--accent)] bg-[var(--white)] mb-6 md:mb-8 transition-transform duration-300 hover:scale-105" />
         
-        <h1 className="text-5xl md:text-6xl font-semibold text-[var(--foreground)] tracking-wide">moment</h1>
-        <p className="text-[var(--accent)] text-sm tracking-[0.3em] mt-4 uppercase font-medium">Be here now</p>
-        <p className="text-[var(--muted)] text-lg mt-6">A quiet way to notice where your time goes.</p>
+        <h1 className="text-3xl md:text-6xl font-semibold text-[var(--foreground)] tracking-wide">moment</h1>
+        <p className="text-[var(--accent)] text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] mt-2 md:mt-4 uppercase font-medium">Be here now</p>
+        <p className="text-[var(--muted)] text-sm md:text-lg mt-4 md:mt-6 px-4 text-center">A quiet way to notice where your time goes.</p>
         
         {/* Scroll down button */}
         <button 
           onClick={() => document.getElementById('time-awareness')?.scrollIntoView({ behavior: 'smooth' })}
-          className="mt-20 w-12 h-12 rounded-full border-2 border-gray-300 flex items-center justify-center text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors animate-bounce cursor-pointer"
+          className="mt-12 md:mt-20 w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-gray-300 flex items-center justify-center text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors animate-bounce cursor-pointer"
         >
           <ChevronDownIcon className="w-6 h-6" />
         </button>
@@ -32,12 +32,12 @@ export default function Home() {
       </section>
 
       {/* Time Awareness Section */}
-      <section id="time-awareness" className="px-6 py-24 bg-[var(--background)]">
+      <section id="time-awareness" className="px-4 md:px-6 py-12 md:py-24 bg-[var(--background)]">
         <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-semibold text-[var(--foreground)] leading-tight">
+          <h2 className="text-xl md:text-4xl font-semibold text-[var(--foreground)] leading-tight">
             Time awareness, without effort.
           </h2>
-          <p className="mt-6 text-[var(--muted)] text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-4 md:mt-6 text-[var(--muted)] text-sm md:text-lg leading-relaxed max-w-2xl mx-auto">
             For minds that move fast, traditional tracking feels rigid. Moment helps
             you overcome time blindness by capturing fleeting thoughts as they
             happen—rebuilding your day without breaking your flow.
@@ -46,11 +46,11 @@ export default function Home() {
       </section>
 
       {/* Phone Mockup */}
-      <section className="px-6 pb-12 bg-[var(--background)] flex flex-col items-center">
+      <section className="px-4 md:px-6 pb-8 md:pb-12 bg-[var(--background)] flex flex-col items-center">
         <PhoneMockup />
         
         {/* Action text */}
-        <div className="mt-12 flex items-center justify-center gap-3 text-sm text-[var(--muted)]">
+        <div className="mt-6 md:mt-12 flex flex-wrap items-center justify-center gap-2 md:gap-3 text-xs md:text-sm text-[var(--muted)] px-4">
           <span>Tap once</span>
           <span className="text-[var(--accent)]">•</span>
           <span>Speak for 2 seconds</span>
@@ -60,8 +60,8 @@ export default function Home() {
       </section>
 
       {/* Features Section */}
-      <section className="px-6 py-24 max-w-5xl mx-auto bg-[var(--background)]">
-        <div className="grid md:grid-cols-3 gap-12">
+      <section className="px-4 md:px-6 py-12 md:py-24 max-w-5xl mx-auto bg-[var(--background)]">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           <FeatureWithIcon
             icon={<PlaneIcon className="w-5 h-5 text-[var(--accent)]" />}
             title="Low Friction"
@@ -81,36 +81,36 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="px-6 py-24 bg-[var(--background)]">
+      <section className="px-4 md:px-6 py-12 md:py-24 bg-[var(--background)]">
         <div className="max-w-2xl mx-auto text-center">
-          <h3 className="text-2xl md:text-3xl font-semibold text-[var(--foreground)] leading-tight">
+          <h3 className="text-xl md:text-3xl font-semibold text-[var(--foreground)] leading-tight">
             Ready for a quieter mind?
           </h3>
-          <form className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <form className="mt-6 md:mt-8 flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center px-2">
             <input
               type="email"
               placeholder="Enter your email address"
-              className="w-full sm:w-80 px-6 py-4 bg-[var(--white)] border border-gray-200 rounded-full text-base text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:border-[var(--accent)]"
+              className="w-full sm:w-80 px-4 md:px-6 py-3 md:py-4 bg-[var(--white)] border border-gray-200 rounded-full text-sm md:text-base text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:border-[var(--accent)]"
             />
             <button
               type="submit"
-              className="w-full sm:w-auto px-8 py-4 bg-[var(--accent)] text-[var(--white)] text-base font-medium rounded-full hover:opacity-90 transition-opacity"
+              className="w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-[var(--accent)] text-[var(--white)] text-sm md:text-base font-medium rounded-full hover:opacity-90 transition-opacity"
             >
               Join Waitlist
             </button>
           </form>
           
           {/* Privacy note */}
-          <div className="mt-6 flex items-center justify-center gap-2 text-sm text-[var(--muted)]">
-            <LockIcon className="w-4 h-4" />
+          <div className="mt-4 md:mt-6 flex items-center justify-center gap-2 text-xs md:text-sm text-[var(--muted)]">
+            <LockIcon className="w-3 h-3 md:w-4 md:h-4" />
             <span>Private. Stored on your device.</span>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="px-6 py-8 bg-[var(--background)] border-t border-gray-100">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <footer className="px-4 md:px-6 py-6 md:py-8 bg-[var(--background)] border-t border-gray-100">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4">
           {/* Logo */}
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-[var(--background) border-[2px] border-[var(--accent)]" />
@@ -286,22 +286,22 @@ function BrainIcon({ className }: { className?: string }) {
 
 function PhoneMockup() {
   return (
-    <div className="relative w-[320px] h-[660px] bg-gray-100 rounded-[3rem] border border-gray-200 shadow-xl p-3">
+    <div className="relative w-[260px] h-[520px] md:w-[320px] md:h-[660px] bg-gray-100 rounded-[2.5rem] md:rounded-[3rem] border border-gray-200 shadow-xl p-2 md:p-3">
       {/* Phone screen */}
-      <div className="w-full h-full bg-white rounded-[2.5rem] overflow-hidden flex flex-col">
+      <div className="w-full h-full bg-white rounded-[2rem] md:rounded-[2.5rem] overflow-hidden flex flex-col">
         
         {/* Header */}
-        <div className="px-6 pt-6 pb-10 text-center">
-          <h5 className="text-xl font-bold text-gray-900">Moment</h5>
-          <div className="flex items-center justify-center gap-2 mt-2">
-            <CalendarIcon className="w-4 h-4 text-gray-400" />
-            <span className="text-xs text-gray-400 font-medium tracking-wide">TODAY, OCT 24</span>
+        <div className="px-4 md:px-6 pt-4 md:pt-6 pb-4 md:pb-10 text-center">
+          <h5 className="text-lg md:text-xl font-bold text-gray-900">Moment</h5>
+          <div className="flex items-center justify-center gap-1.5 md:gap-2 mt-1 md:mt-2">
+            <CalendarIcon className="w-3 h-3 md:w-4 md:h-4 text-gray-400" />
+            <span className="text-[10px] md:text-xs text-gray-400 font-medium tracking-wide">TODAY, OCT 24</span>
           </div>
         </div>
         
         {/* Timeline entries */}
-        <div className="flex-1 px-6 overflow-hidden">
-          <div className="space-y-6">
+        <div className="flex-1 px-4 md:px-6 overflow-hidden">
+          <div className="space-y-4 md:space-y-6">
             <TimelineEntry
               time="09:41 AM"
               text="Remember to call the dentist about the insurance."
@@ -322,16 +322,16 @@ function PhoneMockup() {
         </div>
 
         {/* Microphone button */}
-        <div className="flex-shrink-0 py-5 flex justify-center">
-          <div className="w-16 h-16 bg-[var(--accent)] rounded-full flex items-center justify-center shadow-lg">
-            <MicIcon className="w-7 h-7 text-[var(--white)]" />
+        <div className="flex-shrink-0 py-3 md:py-5 flex justify-center">
+          <div className="w-12 h-12 md:w-16 md:h-16 bg-[var(--accent)] rounded-full flex items-center justify-center shadow-lg">
+            <MicIcon className="w-5 h-5 md:w-7 md:h-7 text-[var(--white)]" />
           </div>
         </div>
 
         {/* Footer */}
-        <div className="flex-shrink-0 pb-6 flex items-center justify-center gap-2">
-          <div className="w-2.5 h-2.5 bg-[var(--accent)] rounded-full" />
-          <span className="text-xs text-gray-500">12 moments captured</span>
+        <div className="flex-shrink-0 pb-4 md:pb-6 flex items-center justify-center gap-1.5 md:gap-2">
+          <div className="w-2 h-2 md:w-2.5 md:h-2.5 bg-[var(--accent)] rounded-full" />
+          <span className="text-[10px] md:text-xs text-gray-500">12 moments captured</span>
         </div>
       </div>
     </div>
@@ -340,14 +340,14 @@ function PhoneMockup() {
 
 function TimelineEntry({ time, text }: { time: string; text: string }) {
   return (
-    <div className="flex gap-4">
+    <div className="flex gap-2 md:gap-4">
       <div className="flex flex-col items-center">
-        <div className="w-2.5 h-2.5 bg-[var(--accent)] rounded-full" />
+        <div className="w-2 h-2 md:w-2.5 md:h-2.5 bg-[var(--accent)] rounded-full" />
         <div className="w-px h-full bg-gray-200 mt-1" />
       </div>
-      <div className="flex-1 pb-2">
-        <span className="text-sm text-gray-400">{time}</span>
-        <p className="text-base text-gray-700 mt-1">{text}</p>
+      <div className="flex-1 pb-1 md:pb-2">
+        <span className="text-[10px] md:text-sm text-gray-400">{time}</span>
+        <p className="text-xs md:text-base text-gray-700 mt-0.5 md:mt-1">{text}</p>
       </div>
     </div>
   );
