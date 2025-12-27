@@ -7,27 +7,31 @@ export default function Home() {
       <section className="min-h-screen flex flex-col items-center justify-center px-6 relative overflow-hidden">
         {/* Animated gradient background */}
         <div className="absolute inset-0 bg-[var(--background)]">
+          {/* First gradient - moves one way */}
           <div className="absolute inset-0 animate-gradient-move">
             <div className="absolute w-[400px] h-[400px] md:w-[800px] md:h-[800px] rounded-full bg-[radial-gradient(circle,_#c8dad2_0%,_#d4e4dc_30%,_#e5eeea_50%,_transparent_70%)] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-90" />
-            <div className="absolute w-[300px] h-[300px] md:w-[600px] md:h-[600px] rounded-full bg-[radial-gradient(circle,_#d4e8dc_0%,_#e0f0e8_40%,_transparent_70%)] top-1/3 left-2/3 -translate-x-1/2 -translate-y-1/2 opacity-60" />
+          </div>
+          {/* Second gradient - moves independently */}
+          <div className="absolute inset-0 animate-gradient-move-2">
+            <div className="absolute w-[300px] h-[300px] md:w-[600px] md:h-[600px] rounded-full bg-[radial-gradient(circle,_#d4e8dc_0%,_#e0f0e8_40%,_transparent_70%)] top-1/3 left-2/3 -translate-x-1/5 -translate-y-1/5 opacity-90" />
           </div>
         </div>        
         
         <div className="relative z-10 flex flex-col items-center">
-        {/* Circle Logo */}
-        <div className="w-16 h-16 md:w-24 md:h-24 rounded-full border-[4px] md:border-[6px] border-[var(--accent)] bg-[var(--white)] mb-6 md:mb-8 transition-transform duration-300 hover:scale-105" />
-        
-        <h1 className="text-3xl md:text-6xl font-semibold text-[var(--foreground)] tracking-wide">moment</h1>
-        <p className="text-[var(--accent)] text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] mt-2 md:mt-4 uppercase font-medium">Be here now</p>
-        <p className="text-[var(--muted)] text-sm md:text-lg mt-4 md:mt-6 px-4 text-center">A quiet way to notice where your time goes.</p>
-        
-        {/* Scroll down button */}
-        <button 
-          onClick={() => document.getElementById('time-awareness')?.scrollIntoView({ behavior: 'smooth' })}
-          className="mt-12 md:mt-20 w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-gray-300 flex items-center justify-center text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors animate-bounce cursor-pointer"
-        >
-          <ChevronDownIcon className="w-6 h-6" />
-        </button>
+          {/* Circle Logo */}
+          <div className="w-16 h-16 md:w-24 md:h-24 rounded-full border-[4px] md:border-[6px] border-[var(--accent)] bg-[var(--white)] mb-6 md:mb-8 transition-transform duration-300 hover:scale-105" />
+          
+          <h1 className="text-3xl md:text-6xl font-semibold text-[var(--foreground)] tracking-wide">moment</h1>
+          <p className="text-[var(--accent)] text-xs md:text-sm tracking-[0.2em] md:tracking-[0.3em] mt-2 md:mt-4 uppercase font-medium">Be here now</p>
+          <p className="text-[var(--muted)] text-sm md:text-lg mt-4 md:mt-6 px-4 text-center">A quiet way to notice where your time goes.</p>
+          
+          {/* Scroll down button */}
+          <button 
+            onClick={() => document.getElementById('time-awareness')?.scrollIntoView({ behavior: 'smooth' })}
+            className="mt-12 md:mt-20 w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-gray-300 flex items-center justify-center text-[var(--muted)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors animate-bounce cursor-pointer"
+          >
+            <ChevronDownIcon className="w-6 h-6" />
+          </button>
         </div>
       </section>
 
@@ -61,7 +65,7 @@ export default function Home() {
 
       {/* Features Section */}
       <section className="px-4 md:px-6 py-12 md:py-24 max-w-5xl mx-auto bg-[var(--background)]">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 px-4">
           <FeatureWithIcon
             icon={<PlaneIcon className="w-5 h-5 text-[var(--accent)]" />}
             title="Low Friction"
@@ -101,16 +105,16 @@ export default function Home() {
           </form>
           
           {/* Privacy note */}
-          <div className="mt-4 md:mt-6 flex items-center justify-center gap-2 text-xs md:text-sm text-[var(--muted)]">
+          {/* <div className="mt-4 md:mt-6 flex items-center justify-center gap-2 text-xs md:text-sm text-[var(--muted)]">
             <LockIcon className="w-3 h-3 md:w-4 md:h-4" />
             <span>Private. Stored on your device.</span>
-          </div>
+          </div> */}
         </div>
       </section>
 
       {/* Footer */}
       <footer className="px-4 md:px-6 py-6 md:py-8 bg-[var(--background)] border-t border-gray-100">
-        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4">
+        <div className="max-w-5xl mx-auto flex flex-row items-center justify-between gap-3 md:gap-4">
           {/* Logo */}
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-[var(--background) border-[2px] border-[var(--accent)]" />
@@ -118,11 +122,11 @@ export default function Home() {
           </div>
           
           {/* Links */}
-          <div className="flex items-center gap-8 text-sm text-[var(--muted)]">
+          {/* <div className="flex items-center gap-8 text-sm text-[var(--muted)]">
             <a href="#" className="hover:text-[var(--foreground)] transition-colors">Privacy</a>
             <a href="#" className="hover:text-[var(--foreground)] transition-colors">Terms</a>
             <a href="#" className="hover:text-[var(--foreground)] transition-colors">Contact</a>
-          </div>
+          </div> */}
           
           {/* Copyright */}
           <span className="text-sm text-[var(--muted)]">© 2025 Moment App.</span>
@@ -217,7 +221,7 @@ function FeatureWithIcon({ icon, title, description }: { icon: React.ReactNode; 
 
 function PlaneIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
       <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z" />
     </svg>
   );
@@ -225,7 +229,7 @@ function PlaneIcon({ className }: { className?: string }) {
 
 function LockIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
       <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
       <path d="M7 11V7a5 5 0 0 1 10 0v4" />
     </svg>
@@ -234,7 +238,7 @@ function LockIcon({ className }: { className?: string }) {
 
 function CupIcon({ className }: { className?: string }) {
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
       <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
       <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
       <line x1="6" x2="6" y1="2" y2="4" />
@@ -331,7 +335,7 @@ function PhoneMockup() {
         {/* Footer */}
         <div className="flex-shrink-0 pb-4 md:pb-6 flex items-center justify-center gap-1.5 md:gap-2">
           <div className="w-2 h-2 md:w-2.5 md:h-2.5 bg-[var(--accent)] rounded-full" />
-          <span className="text-[10px] md:text-xs text-gray-500">12 moments captured</span>
+          <span className="text-[10px] md:text-xs text-gray-500">Today, 12 moments captured</span>
         </div>
       </div>
     </div>
@@ -347,7 +351,7 @@ function TimelineEntry({ time, text }: { time: string; text: string }) {
       </div>
       <div className="flex-1 pb-1 md:pb-2">
         <span className="text-[10px] md:text-sm text-gray-400">{time}</span>
-        <p className="text-xs md:text-base text-gray-700 mt-0.5 md:mt-1">{text}</p>
+        <p className="text-xs md:text-sm text-gray-700 mt-0.5 md:mt-1">{text}</p>
       </div>
     </div>
   );
