@@ -1,5 +1,8 @@
 "use client";
 
+import { joinWaitlist } from "./action/waitlist";
+import { useActionState } from "react";
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-[var(--background)]">
@@ -90,19 +93,7 @@ export default function Home() {
           <h3 className="text-xl md:text-3xl font-semibold text-[var(--foreground)] leading-tight">
             Ready for a quieter mind?
           </h3>
-          <form className="mt-6 md:mt-8 flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center px-2">
-            <input
-              type="email"
-              placeholder="Enter your email address"
-              className="w-full sm:w-80 px-4 md:px-6 py-3 md:py-4 bg-[var(--white)] border border-gray-200 rounded-full text-sm md:text-base text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:border-[var(--accent)]"
-            />
-            <button
-              type="submit"
-              className="w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-[var(--accent)] text-[var(--white)] text-sm md:text-base font-medium rounded-full hover:opacity-90 transition-opacity"
-            >
-              Join Waitlist
-            </button>
-          </form>
+          <WaitlistForm />
           
           {/* Privacy note */}
           {/* <div className="mt-4 md:mt-6 flex items-center justify-center gap-2 text-xs md:text-sm text-[var(--muted)]">
@@ -132,6 +123,40 @@ export default function Home() {
           <span className="text-sm text-[var(--muted)]">© 2025 Moment App.</span>
         </div>
       </footer>
+    </div>
+  );
+}
+
+function WaitlistForm() {
+  const [state, formAction, isPending] = useActionState(joinWaitlist, null);
+
+  return (
+    <div className="mt-6 md:mt-8">
+      {state?.success ? (
+        <p className="text-[var(--accent)] text-sm md:text-base font-medium">
+          {state.message}
+        </p>
+      ) : (
+        <form action={formAction} className="flex flex-col sm:flex-row gap-3 md:gap-4 justify-center items-center px-2">
+          <input
+            name="email"
+            type="email"
+            placeholder="Enter your email address"
+            required
+            className="w-full sm:w-80 px-4 md:px-6 py-3 md:py-4 bg-[var(--white)] border border-gray-200 rounded-full text-sm md:text-base text-[var(--foreground)] placeholder:text-[var(--muted)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/20 focus:border-[var(--accent)]"
+          />
+          <button
+            type="submit"
+            disabled={isPending}
+            className="w-full sm:w-auto px-6 md:px-8 py-3 md:py-4 bg-[var(--accent)] text-[var(--white)] text-sm md:text-base font-medium rounded-full hover:opacity-90 transition-opacity disabled:opacity-50"
+          >
+            {isPending ? "Joining..." : "Join Waitlist"}
+          </button>
+        </form>
+      )}
+      {state?.success === false && (
+        <p className="mt-2 text-red-500 text-xs md:text-sm">{state.message}</p>
+      )}
     </div>
   );
 }
